@@ -45,6 +45,7 @@ institutions, services, education, disability prevention,
 rehabilitation and other social initiatives on its official website.
 
 Contact information published on the website:
+
 Head Office:
 Natraj College Campus,
 Near Sardar Patel School,
@@ -98,6 +99,7 @@ RULES:
 
 @app.route("/")
 def home():
+
     return render_template("chatbot.html")
 
 
@@ -107,6 +109,7 @@ def home():
 
 @app.route("/health")
 def health():
+
     return jsonify({
         "success": True,
         "message": "PNR Chatbot backend is running"
@@ -121,18 +124,21 @@ def health():
 def chat():
 
     try:
+
         data = request.get_json(silent=True) or {}
 
         message = data.get("message", "").strip()
         history = data.get("history", [])
 
         if not message:
+
             return jsonify({
                 "success": False,
                 "error": "Please enter a message."
             }), 400
 
         if len(message) > 2000:
+
             return jsonify({
                 "success": False,
                 "error": "Message is too long."
@@ -216,6 +222,7 @@ Do not invent facts.
         })
 
     except Exception:
+
         logger.exception("Chat API failed")
 
         return jsonify({
@@ -235,3 +242,4 @@ if __name__ == "__main__":
         port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
+
