@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNR Society | AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div>
+                <h2>PNR Society</h2>
+                <span>AI Assistant</span>
+            </div>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            <i class="fa-solid fa-plus"></i>
+            New conversation
+        </button>
+
+        <div class="sidebar-label">YOUR ASSISTANT</div>
+
+        <div class="sidebar-item active">
+            <i class="fa-regular fa-message"></i>
+            General Enquiry
+        </div>
+
+        <div class="sidebar-item">
+            <i class="fa-regular fa-circle-question"></i>
+            Help & Support
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h4>Need human support?</h4>
+                <p>Our team can help you with further enquiries.</p>
+                <button onclick="sendSuggested('I want to contact support')">
+                    Contact support <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-shield-halved"></i>
+                Powered by PNR Society
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat -->
+    <main class="chat-area">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-btn" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="mobile-brand">
+                    <div class="brand-icon small">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <span>PNR Society</span>
+                </div>
+
+                <div class="chat-heading">
+                    <h3>General Enquiry</h3>
+                    <span>Chat with our AI assistant</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-label">
+                    <span class="online-dot"></span>
+                    Online
+                </span>
+                <button class="icon-btn" title="New conversation" onclick="newChat()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="chat-content" id="chatContent">
+
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+
+                <span class="welcome-tag">YOUR DIGITAL ASSISTANT</span>
+
+                <h1>Hello! How can I<br><span>help you today?</span></h1>
+
+                <p>
+                    Welcome to PNR Society. I'm your virtual assistant.
+                    Ask me anything about our services and I'll help you
+                    find the information you need.
+                </p>
+
+                <div class="suggestion-heading">
+                    <span>GET STARTED WITH</span>
+                </div>
+
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" onclick="sendSuggested('What services does PNR Society offer?')">
+                        <div class="suggestion-icon pink">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <strong>Our Services</strong>
+                            <small>Explore available services</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card" onclick="sendSuggested('How can I apply for a service?')">
+                        <div class="suggestion-icon purple">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <strong>Application Process</strong>
+                            <small>Learn how to get started</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card" onclick="sendSuggested('What documents are required?')">
+                        <div class="suggestion-icon orange">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <div>
+                            <strong>Required Documents</strong>
+                            <small>Know what you need</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card" onclick="sendSuggested('I want to contact PNR Society support')">
+                        <div class="suggestion-icon green">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <strong>Contact Support</strong>
+                            <small>Get assistance</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <!-- Input Area -->
+        <footer class="input-section">
+            <div class="input-wrapper">
+                <textarea
+                    id="userInput"
+                    placeholder="Type your message here..."
+                    rows="1"
+                    onkeydown="handleKey(event)"
+                ></textarea>
+
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <div class="input-footer">
+                <span><i class="fa-solid fa-lock"></i> Your conversations are private</span>
+                <span>AI Assistant <span class="footer-dot">•</span> PNR Society</span>
+            </div>
+        </footer>
+
+    </main>
+</div>
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+
+</body>
+</html>
