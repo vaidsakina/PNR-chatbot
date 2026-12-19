@@ -2,3 +2,5 @@ Flask
 google-genai
 python-dotenv
 gunicorn
+requests
+beautifulsoup4
